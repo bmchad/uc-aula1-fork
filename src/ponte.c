@@ -71,10 +71,15 @@ RING_BUF_DECLARE(do_fio, TAM_BUFFER); /* chegou do fio, vai para o PC */
  *
  * Ninguém no programa lê estes números: quem lê é o pyocd, de fora, sem
  * parar a placa. São volatile para o compilador sempre gravá-los na memória.
+ *
+ * As UARTs trabalham em 8N1, sem paridade. A uart_err_check (6.3) também
+ * sabe informar erro de paridade, mas, com ela desligada, esse erro não
+ * ocorre. Nenhum firmware confere os dados: quem os confere, byte a byte,
+ * são os testes do PC.
  * ===========================================================================
  */
 static volatile uint32_t bytes_perdidos; /* chegaram com o buffer cheio */
-static volatile uint32_t erros_uart0;    /* overrun, ruído, enquadramento ou paridade */
+static volatile uint32_t erros_uart0;    /* overrun, ruído ou enquadramento */
 
 /*
  * ===========================================================================
